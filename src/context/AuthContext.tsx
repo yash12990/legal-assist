@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signup = (data: Omit<User, "userId">) => {
     const users = JSON.parse(localStorage.getItem("users") || "[]");
-    const exists = users.find((u: User) => u.email === data.email);
+    const exists = users.find((u: User) => u.email.trim().toLowerCase() === data.email.trim().toLowerCase());
 
     if (exists) {
       return { success: false, message: "User already exists!" };
@@ -83,11 +83,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const updateUser = (data: Partial<User>) => {
     if (!user) return;
 
+    const users = JSON.parse(localStorage.getItem("users") || "[]");
+    if (data.email && users.some((u: User) =>
+      u.userId !== user.userId && u.email.trim().toLowerCase() === data.email?.trim().toLowerCase()
+    )) {
+      toast.error("This email is already used by another account.");
+      return;
+    }
+
     const updatedUser = { ...user, ...data };
     setUser(updatedUser);
     localStorage.setItem("loggedInUser", JSON.stringify(updatedUser));
 
-    const users = JSON.parse(localStorage.getItem("users") || "[]");
     const updatedUsers = users.map((u: User) =>
       u.userId === user.userId ? updatedUser : u
     );

@@ -33,6 +33,19 @@ npm install
 ### Start the development server
 npm run dev
 
+## College demo: two plan buyers
+
+The **Demo Plans** page simulates plan purchases. It does not collect payments.
+
+1. Sign up once with the owner email `owner@legalassist.demo` and a password you choose. You can set a different owner email with `VITE_DEMO_OWNER_EMAIL` in a `.env.local` file before starting Vite.
+2. Log out, sign up as the first client, open **Demo Plans**, and confirm a demo purchase.
+3. Log out, sign up as a second client with a different email address, and confirm another demo purchase.
+4. Log out and sign in with the owner email. The owner dashboard shows a table with each purchaser's name, email, plan, amount, and purchase date.
+
+Use the same browser profile for all three accounts. The app stores users, queries, and demo purchases in that browser's `localStorage`; other browsers and devices do not share this data. Clearing site data removes the demo records. The owner email check is only a UI feature for this local demo, not secure access control.
+
+For actual payments or purchases shared between devices, add a backend database and a payment provider. The server must create orders and confirm payments through a verified webhook before recording a paid purchase.
+
 # Below is screenshots attached:
 <img width="1512" height="825" alt="Screenshot 2025-08-26 at 2 31 02 AM" src="https://github.com/user-attachments/assets/15c3a914-457e-4a5c-800b-15bf6ec2da51" />
 

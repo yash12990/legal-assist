@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { useDashboard } from "@/context/dashboardContext";
+import type { QueryStatus } from "@/context/dashboardContext";
 
 const QueryList = () => {
   const { queries, editQuery, deleteQuery, updateQueryStatus } = useDashboard();
@@ -49,7 +50,7 @@ const QueryList = () => {
                   <select
                     value={q.status}
                     onChange={(e) =>
-                      updateQueryStatus(q.id, e.target.value as any)
+                      updateQueryStatus(q.id, e.target.value as QueryStatus)
                     }
                     className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
                       q.status === "Resolved"

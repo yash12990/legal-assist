@@ -42,9 +42,12 @@ export default function SignupPage() {
   });
 
   const onSubmit = (data: SignupFormInputs) => {
-    // const { confirmPassword, ...userData } = data;
-    const { ...userData } = data;
-    const result = signup(userData);
+    const result = signup({
+      firstName: data.firstName,
+      lastName: data.lastName,
+      email: data.email,
+      password: data.password,
+    });
 
     if (result.success) {
       toast(result.message);

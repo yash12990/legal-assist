@@ -1,7 +1,8 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-import { LogOut, LayoutDashboard, FileText, User, X } from "lucide-react";
+import { LogOut, LayoutDashboard, FileText, User, X, CreditCard } from "lucide-react";
 import Logo from "./logo";
+import { isDemoOwner } from "@/lib/demoOwner";
 
 const Sidebar = ({
   isOpen,
@@ -10,7 +11,7 @@ const Sidebar = ({
   isOpen: boolean;
   onClose: () => void;
 }) => {
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
@@ -76,6 +77,18 @@ const Sidebar = ({
             <FileText size={20} />
             My Queries
           </NavLink>
+
+          {!isDemoOwner(user?.email) && <NavLink
+            to="/plans"
+            className={({ isActive }) =>
+              `${linkClasses} ${
+                isActive ? "bg-indigo-200 text-indigo-800" : ""
+              }`
+            }
+          >
+            <CreditCard size={20} />
+            Demo Plans
+          </NavLink>}
 
           <NavLink
             to="/profile"

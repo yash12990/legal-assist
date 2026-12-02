@@ -11,6 +11,7 @@ import { ToastContainer } from "react-toastify";
 import MyQueries from "./pages/my-queries";
 import Profile from "./pages/profile";
 import { DashboardProvider } from "./context/dashboardContext";
+import Plans from "./pages/plans";
 
 function App() {
   return (
@@ -40,6 +41,14 @@ function App() {
 
               <Route path="/signup" element={<SignupPage />} />
 
+              <Route
+                path="/plans"
+                element={
+                  <ProtectedRoute>
+                    <Plans />
+                  </ProtectedRoute>
+                }
+              />
               <Route
                 path="/dashboard"
                 element={

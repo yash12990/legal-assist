@@ -4,10 +4,24 @@ import StatsCard from "@/components/stats-card";
 import { DashboardProvider, useDashboard } from "@/context/dashboardContext";
 import { useAuth } from "@/context/AuthContext";
 import { FileText, Clock, CheckCircle, Menu } from "lucide-react";
+import { isDemoOwner } from "@/lib/demoOwner";
+import DemoBuyerTable from "@/components/demo-buyer-table";
 
 const DashboardContent = ({ onMenuClick }: { onMenuClick: () => void }) => {
   const { queries } = useDashboard();
   const { user } = useAuth();
+
+  if (isDemoOwner(user?.email)) {
+    return (
+      <>
+        <div className="mb-6 flex items-center justify-between">
+          <h1 className="text-2xl font-bold text-gray-800">Owner dashboard</h1>
+          <button onClick={onMenuClick} className="lg:hidden rounded-lg bg-indigo-100 p-2 text-indigo-600" aria-label="Open menu"><Menu size={24} /></button>
+        </div>
+        <DemoBuyerTable />
+      </>
+    );
+  }
 
   const userQueries = queries.filter((q) => q.userId === user?.userId);
 
